@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jogos Bernardo</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!-- App instalável (PWA). "npm run pwa" acrescenta o funcionamento sem internet. -->
+    <link rel="manifest" href="/jogos-bernardo/manifest.json" />
+    <link rel="apple-touch-icon" href="/jogos-bernardo/icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Jogos Bernardo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#8CD9FF" />
+    <!-- App de família: fora dos buscadores. -->
+    <meta name="robots" content="noindex" />
+    <style>
+      /* Comporta como app: sem zoom, sem puxar a página, sem selecionar texto nem abrir menu ao segurar. */
+      html,
+      body {
+        background: #8cd9ff;
+        overscroll-behavior: none;
+      }
+      body {
+        position: fixed;
+        inset: 0;
+      }
+      html,
+      body,
+      #root,
+      #root * {
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Instalado no iPad/iPhone, 100% não conta a faixa da barra de status e sobraria um vão embaixo. */
+      @media (display-mode: standalone) {
+        html,
+        body {
+          height: 100vh;
+        }
+      }
+    </style>
+  <link rel="icon" href="/jogos-bernardo/favicon.ico"/><script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          const sw = navigator.serviceWorker;
+          const reg = await sw.register('/jogos-bernardo/sw.js');
+          // Versão nova já baixada numa abertura anterior: troca agora, antes de começar a brincar.
+          if (reg.waiting && sw.controller) {
+            sw.addEventListener('controllerchange', () => location.reload(), { once: true });
+            reg.waiting.postMessage('SKIP_WAITING');
+          }
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/jogos-bernardo/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/jogos-bernardo/_expo/static/js/web/__common-add66319f1d80a355ebffe0e098f2882.js" defer></script><script src="/jogos-bernardo/_expo/static/js/web/entry-5c2c28b4caf7556746407d5b32f80249.js" defer></script>
+</body>
+</html>
